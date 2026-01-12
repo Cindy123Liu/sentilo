@@ -28,7 +28,7 @@
  */
 package org.sentilo.web.catalog.controller;
 
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 
 import org.sentilo.common.config.SentiloModuleConfigService;
 import org.sentilo.web.catalog.context.TenantContextHolder;

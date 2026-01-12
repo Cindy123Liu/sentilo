@@ -28,7 +28,7 @@
  */
 package org.sentilo.web.catalog.search.resolver;
 
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 
 import org.sentilo.web.catalog.search.builder.SearchFilterUtils;
 import org.springframework.core.MethodParameter;

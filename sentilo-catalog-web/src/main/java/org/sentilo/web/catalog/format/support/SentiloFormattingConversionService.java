@@ -28,7 +28,7 @@
  */
 package org.sentilo.web.catalog.format.support;
 
-import javax.annotation.PostConstruct;
+import jakarta.annotation.PostConstruct;
 
 import org.sentilo.web.catalog.format.datetime.LocalDateFormatter;
 import org.springframework.beans.factory.annotation.Autowired;

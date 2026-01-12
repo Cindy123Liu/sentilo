@@ -44,7 +44,6 @@ import org.sentilo.platform.common.exception.RejectedResourcesContext;
 import org.sentilo.platform.common.exception.ResourceNotFoundException;
 import org.sentilo.platform.common.exception.ResourceOfflineException;
 import org.sentilo.platform.common.exception.SentiloDataAccessException;
-import org.springframework.core.NestedExceptionUtils;
 import org.springframework.util.CollectionUtils;
 
 public class SentiloPlatformExceptionsTest {
@@ -57,16 +56,20 @@ public class SentiloPlatformExceptionsTest {
   @Test
   public void catalogAccessException() {
     final Exception ex1 = new CatalogAccessException(message, cause);
-    Assert.assertEquals(getMessage(message, cause), ex1.getMessage());
+    // In Spring 6, getMessage() returns only the message, not the nested cause message
+    Assert.assertEquals(message, ex1.getMessage());
+    Assert.assertEquals(cause, ex1.getCause());
   }
 
   @Test
   public void sentiloDataAccessException() {
     final Exception ex = new SentiloDataAccessException(message);
-    Assert.assertEquals(getMessage(message, null), ex.getMessage());
+    Assert.assertEquals(message, ex.getMessage());
 
     final Exception ex1 = new SentiloDataAccessException(message, cause);
-    Assert.assertEquals(getMessage(message, cause), ex1.getMessage());
+    // In Spring 6, getMessage() returns only the message, not the nested cause message
+    Assert.assertEquals(message, ex1.getMessage());
+    Assert.assertEquals(cause, ex1.getCause());
   }
 
   @Test
@@ -132,7 +135,4 @@ public class SentiloPlatformExceptionsTest {
     Assert.assertEquals("mockType [mockResource] is not online (404.2).", ex.getMessage());
   }
 
-  private String getMessage(final String exceptionMessage, final Throwable exceptionCause) {
-    return NestedExceptionUtils.buildMessage(exceptionMessage, exceptionCause);
-  }
 }

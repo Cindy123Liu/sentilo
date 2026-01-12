@@ -35,8 +35,8 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
 
-import javax.servlet.ServletContext;
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.ServletContext;
+import jakarta.servlet.http.HttpServletRequest;
 
 import org.sentilo.web.catalog.controller.CrudController;
 import org.sentilo.web.catalog.domain.Component;

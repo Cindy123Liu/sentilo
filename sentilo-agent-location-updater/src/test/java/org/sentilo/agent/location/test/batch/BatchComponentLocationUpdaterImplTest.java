@@ -28,8 +28,8 @@
  */
 package org.sentilo.agent.location.test.batch;
 
-import static org.mockito.Matchers.anyListOf;
-import static org.mockito.Matchers.argThat;
+import static org.mockito.ArgumentMatchers.anyList;
+import static org.mockito.ArgumentMatchers.argThat;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -95,7 +95,7 @@ public class BatchComponentLocationUpdaterImplTest extends AbstractBaseTest {
     final EventMessage[] aFailedEvents = {eventMessage, eventMessage};
     final List<EventMessage> sensorMsgsLocations = (List<EventMessage>) ReflectionTestUtils.getField(service, "sensorMsgsLocations");
 
-    when(pendingEventRepository.storePendingEvents(anyListOf(EventMessage.class))).thenReturn(Arrays.asList(aFailedEvents));
+    when(pendingEventRepository.storePendingEvents(anyList())).thenReturn(Arrays.asList(aFailedEvents));
 
     for (int i = 0; i < size; i++) {
       service.add(eventMessage);

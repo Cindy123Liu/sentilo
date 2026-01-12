@@ -28,14 +28,14 @@
  */
 package org.sentilo.platform.service.test.service;
 
-import static org.mockito.Matchers.any;
-import static org.mockito.Matchers.anyDouble;
-import static org.mockito.Matchers.anyInt;
-import static org.mockito.Matchers.anyLong;
-import static org.mockito.Matchers.anyMapOf;
-import static org.mockito.Matchers.anyString;
-import static org.mockito.Matchers.eq;
-import static org.mockito.Matchers.notNull;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyDouble;
+import static org.mockito.ArgumentMatchers.anyInt;
+import static org.mockito.ArgumentMatchers.anyLong;
+import static org.mockito.ArgumentMatchers.anyMap;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.ArgumentMatchers.notNull;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -129,7 +129,7 @@ public class DataServiceImplTest {
     verify(resourceService, times(observations.size())).getSensor(eq(provider), eq(sensorId), eq(!rejectUnknownSensors));
     verify(sequenceUtils, times(0)).getSid(provider, sensorId);
     verify(sequenceUtils, times(observations.size())).getNewSdid();
-    verify(sRedisTemplate, times(observations.size())).hmSet(eq("sdid:10"), anyMapOf(String.class, String.class));
+    verify(sRedisTemplate, times(observations.size())).hmSet(eq("sdid:10"), anyMap());
     verify(sRedisTemplate, times(observations.size())).zAdd(eq("sid:1:observations"), anyDouble(), eq("10"));
     observations.forEach(observation -> verify(publishService).publish(observation));
   }
@@ -152,7 +152,7 @@ public class DataServiceImplTest {
 
     verify(inputMessage).getObservations();
     verify(sequenceUtils, times(observations.size())).getNewSdid();
-    verify(sRedisTemplate, times(observations.size())).hmSet(eq("sdid:10"), anyMapOf(String.class, String.class));
+    verify(sRedisTemplate, times(observations.size())).hmSet(eq("sdid:10"), anyMap());
     verify(sRedisTemplate, times(observations.size())).zAdd(eq("sid:1:observations"), anyDouble(), eq("10"));
     observations.forEach(observation ->
       {

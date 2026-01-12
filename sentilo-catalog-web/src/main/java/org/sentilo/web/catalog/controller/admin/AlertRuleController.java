@@ -31,8 +31,8 @@ package org.sentilo.web.catalog.controller.admin;
 import java.util.ArrayList;
 import java.util.List;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.validation.Valid;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.validation.Valid;
 
 import org.sentilo.common.enums.AlertTriggerType;
 import org.sentilo.web.catalog.controller.CrudController;

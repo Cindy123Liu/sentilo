@@ -28,8 +28,8 @@
  */
 package org.sentilo.common.test.config;
 
-import static org.mockito.Matchers.anyMapOf;
-import static org.mockito.Matchers.eq;
+import static org.mockito.ArgumentMatchers.anyMap;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.verify;
 
 import java.util.Map;
@@ -69,7 +69,7 @@ public class SentiloModuleConfigServiceTest {
     final String hashKey = configService.buildUniqueModuleKey();
     configService.save();
 
-    verify(repository).saveModuleConfig(eq(hashKey), anyMapOf(String.class, Object.class));
+    verify(repository).saveModuleConfig(eq(hashKey), anyMap());
   }
 
   @Test

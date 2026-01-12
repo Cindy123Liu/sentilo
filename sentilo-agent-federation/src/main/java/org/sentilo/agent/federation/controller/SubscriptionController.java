@@ -28,7 +28,7 @@
  */
 package org.sentilo.agent.federation.controller;
 
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 
 import org.sentilo.agent.federation.domain.FederationConfig;
 import org.sentilo.agent.federation.service.LocalPlatformService;

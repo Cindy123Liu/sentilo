@@ -28,7 +28,7 @@
  */
 package org.sentilo.web.catalog.test.validator;
 
-import static org.mockito.Matchers.any;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 
 import org.junit.After;
@@ -197,6 +197,7 @@ public class PermissionsValidatorTest {
     when(permissions.getSelectedProvidersIds()).thenReturn(new String[] {});
     when(applicationService.findAndThrowErrorIfNotExist(any(Application.class))).thenReturn(application);
     when(application.getTenantId()).thenReturn("mockTenant2");
+    when(application.getId()).thenReturn(applicationId);
     when(tenantPermissionService.findFromPermissionsByEntity(any(String.class), any(String.class))).thenReturn(tenantPermission);
     when(tenantPermission.getType()).thenReturn(TenantPermission.Type.WRITE);
 
@@ -233,6 +234,7 @@ public class PermissionsValidatorTest {
     when(permissions.getSelectedProvidersIds()).thenReturn(new String[] {providerId});
     when(providerService.findAndThrowErrorIfNotExist(any(Provider.class))).thenReturn(provider);
     when(provider.getTenantId()).thenReturn("mockTenant2");
+    when(provider.getId()).thenReturn(providerId);
     when(tenantPermissionService.findFromPermissionsByEntity(any(String.class), any(String.class))).thenReturn(tenantPermission);
     when(tenantPermission.getType()).thenReturn(TenantPermission.Type.WRITE);
 

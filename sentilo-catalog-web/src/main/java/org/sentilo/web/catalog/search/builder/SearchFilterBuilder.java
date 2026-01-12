@@ -28,7 +28,7 @@
  */
 package org.sentilo.web.catalog.search.builder;
 
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 
 import org.sentilo.web.catalog.search.SearchFilter;
 import org.sentilo.web.catalog.security.service.CatalogUserDetailsService;

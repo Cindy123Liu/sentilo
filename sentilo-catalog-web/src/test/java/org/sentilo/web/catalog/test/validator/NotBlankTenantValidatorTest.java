@@ -28,7 +28,7 @@
  */
 package org.sentilo.web.catalog.test.validator;
 
-import javax.validation.ConstraintValidatorContext;
+import jakarta.validation.ConstraintValidatorContext;
 
 import org.junit.After;
 import org.junit.Assert;

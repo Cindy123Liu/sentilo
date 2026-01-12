@@ -28,8 +28,8 @@
  */
 package org.sentilo.web.catalog.validator;
 
-import javax.validation.ConstraintValidator;
-import javax.validation.ConstraintValidatorContext;
+import jakarta.validation.ConstraintValidator;
+import jakarta.validation.ConstraintValidatorContext;
 
 import org.sentilo.web.catalog.context.TenantContextHolder;
 import org.springframework.util.StringUtils;

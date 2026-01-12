@@ -38,7 +38,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
 
-import javax.annotation.PostConstruct;
+import jakarta.annotation.PostConstruct;
 
 import org.sentilo.agent.activity.monitor.repository.ActivityMonitorRepository;
 import org.sentilo.agent.activity.monitor.repository.batch.BatchProcessContext;

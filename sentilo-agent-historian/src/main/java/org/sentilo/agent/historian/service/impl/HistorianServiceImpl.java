@@ -31,7 +31,7 @@ package org.sentilo.agent.historian.service.impl;
 import java.util.Arrays;
 import java.util.List;
 
-import javax.annotation.PostConstruct;
+import jakarta.annotation.PostConstruct;
 
 import org.sentilo.agent.common.exception.IncompleteCatalogDataException;
 import org.sentilo.agent.historian.domain.CatalogAdditionalFields;

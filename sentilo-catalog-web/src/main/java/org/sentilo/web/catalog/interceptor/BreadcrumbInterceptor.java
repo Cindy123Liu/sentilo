@@ -31,8 +31,8 @@ package org.sentilo.web.catalog.interceptor;
 import java.lang.annotation.Annotation;
 import java.util.Arrays;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 import org.sentilo.web.catalog.breadcrumb.BreadcrumbsTrail;
 import org.springframework.http.MediaType;
@@ -40,9 +40,9 @@ import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.method.HandlerMethod;
-import org.springframework.web.servlet.handler.HandlerInterceptorAdapter;
+import org.springframework.web.servlet.HandlerInterceptor;
 
-public class BreadcrumbInterceptor extends HandlerInterceptorAdapter {
+public class BreadcrumbInterceptor implements HandlerInterceptor {
 
   private static final String BACK_ACTION_PARAM = "sfbr";
   private static final String FROM_MENU_ACTION_PARAM = "sfamr";

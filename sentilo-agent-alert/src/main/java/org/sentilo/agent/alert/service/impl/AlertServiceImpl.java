@@ -37,7 +37,7 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
 
-import javax.annotation.PostConstruct;
+import jakarta.annotation.PostConstruct;
 
 import org.sentilo.agent.alert.domain.InternalAlert;
 import org.sentilo.agent.alert.listener.SensorAlertsRuleEngine;

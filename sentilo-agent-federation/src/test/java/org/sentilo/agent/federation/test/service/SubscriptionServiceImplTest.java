@@ -28,8 +28,8 @@
  */
 package org.sentilo.agent.federation.test.service;
 
-import static org.mockito.Matchers.argThat;
-import static org.mockito.Matchers.eq;
+import static org.mockito.ArgumentMatchers.argThat;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -127,7 +127,7 @@ public class SubscriptionServiceImplTest {
     return Arrays.asList(subs1, subs2);
   }
 
-  class ListMatcher extends ArgumentMatcher<List<String>> {
+  class ListMatcher implements ArgumentMatcher<List<String>> {
 
     private final List<String> items;
 
@@ -135,10 +135,8 @@ public class SubscriptionServiceImplTest {
       this.items = items;
     }
 
-    @SuppressWarnings("unchecked")
     @Override
-    public boolean matches(final Object argument) {
-      final List<String> values = (List<String>) argument;
+    public boolean matches(final List<String> values) {
       boolean matches = !CollectionUtils.isEmpty(values) && (values.size() == items.size());
 
       if (matches) {

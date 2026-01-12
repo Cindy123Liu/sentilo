@@ -28,15 +28,15 @@
  */
 package org.sentilo.web.catalog.interceptor;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 import org.sentilo.web.catalog.metrics.CatalogMetricsCounter;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.servlet.HandlerInterceptor;
 import org.springframework.web.servlet.ModelAndView;
-import org.springframework.web.servlet.handler.HandlerInterceptorAdapter;
 
-public class MetricsInterceptor extends HandlerInterceptorAdapter {
+public class MetricsInterceptor implements HandlerInterceptor {
 
   @Autowired
   private CatalogMetricsCounter catalogMetricsCounters;
@@ -44,7 +44,7 @@ public class MetricsInterceptor extends HandlerInterceptorAdapter {
   @Override
   public boolean preHandle(final HttpServletRequest request, final HttpServletResponse response, final Object handler) throws Exception {
     catalogMetricsCounters.incrementTotalRequests();
-    return super.preHandle(request, response, handler);
+    return true;
   }
 
   @Override
@@ -52,8 +52,6 @@ public class MetricsInterceptor extends HandlerInterceptorAdapter {
       throws Exception {
     final Integer status = response.getStatus();
     catalogMetricsCounters.incrementStatusRequests(status);
-
-    super.postHandle(request, response, handler, modelAndView);
   }
 
 }

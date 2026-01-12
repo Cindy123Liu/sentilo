@@ -29,9 +29,9 @@
 package org.sentilo.web.catalog.test.service;
 
 import static org.junit.Assert.assertEquals;
-import static org.mockito.Matchers.anyString;
-import static org.mockito.Matchers.argThat;
-import static org.mockito.Matchers.eq;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.argThat;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -123,6 +123,9 @@ public class TenantServiceImplTest extends AbstractBaseCrudServiceImplTest {
   public void doAfterDeleteCollection() {
     final Tenant tenant2 = Mockito.mock(Tenant.class);
     final Tenant tenant3 = Mockito.mock(Tenant.class);
+    when(tenant.getId()).thenReturn("tenant1");
+    when(tenant2.getId()).thenReturn("tenant2");
+    when(tenant3.getId()).thenReturn("tenant3");
 
     service.delete(Arrays.asList(tenant, tenant2, tenant3));
 
@@ -131,7 +134,7 @@ public class TenantServiceImplTest extends AbstractBaseCrudServiceImplTest {
     verify(applicationService, times(3)).deleteFromTenant(anyString());
   }
 
-  class PublicTenantsQueryMatcher extends ArgumentMatcher<Query> {
+  class PublicTenantsQueryMatcher implements ArgumentMatcher<Query> {
 
     private String tenantId = "";
 
@@ -145,8 +148,8 @@ public class TenantServiceImplTest extends AbstractBaseCrudServiceImplTest {
     }
 
     @Override
-    public boolean matches(final Object obj) {
-      final Query query = (Query) obj;
+    public boolean matches(final Query query) {
+      
       final String sQuery = query.getQueryObject().toString();
       final String sequenceToCheck = buildSequenceToCheck();
 

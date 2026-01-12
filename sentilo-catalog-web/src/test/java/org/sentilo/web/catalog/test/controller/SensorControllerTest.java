@@ -28,14 +28,14 @@
  */
 package org.sentilo.web.catalog.test.controller;
 
-import static org.mockito.Matchers.any;
-import static org.mockito.Matchers.anyString;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.when;
 
 import java.util.Arrays;
 import java.util.Locale;
 
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 
 import org.junit.Assert;
 import org.junit.Before;
@@ -119,8 +119,8 @@ public class SensorControllerTest {
 
   @Test
   public void newSensorResource() {
-    when(userDetailsService.getCatalogUserDetails().isSectorialUser()).thenReturn(true);
-    when(messageSource.getMessage(anyString(), any(Object[].class), any(Locale.class))).thenReturn("1,2,3");
+    when(catalogUser.isSectorialUser()).thenReturn(true);
+    when(messageSource.getMessage(anyString(), any(), any(Locale.class))).thenReturn("1,2,3");
     when(providerService.search(any())).thenReturn(new SearchFilterResult<>(Arrays.asList(new Provider())));
     final String view = controller.newResource(request, model);
 

@@ -31,7 +31,7 @@ package org.sentilo.agent.activity.monitor.service.impl;
 import java.util.Arrays;
 import java.util.List;
 
-import javax.annotation.PostConstruct;
+import jakarta.annotation.PostConstruct;
 
 import org.sentilo.agent.activity.monitor.domain.CatalogAdditionalFields;
 import org.sentilo.agent.activity.monitor.repository.ActivityMonitorRepository;

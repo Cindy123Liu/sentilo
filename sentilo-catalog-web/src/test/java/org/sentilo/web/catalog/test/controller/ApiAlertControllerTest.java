@@ -28,8 +28,11 @@
  */
 package org.sentilo.web.catalog.test.controller;
 
-import static org.mockito.Matchers.any;
-import static org.mockito.Matchers.anyBoolean;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyBoolean;
+import static org.mockito.ArgumentMatchers.anyCollection;
+import static org.mockito.ArgumentMatchers.anyList;
+import static org.mockito.ArgumentMatchers.anyMap;
 import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.times;
@@ -46,7 +49,6 @@ import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
 import org.mockito.InjectMocks;
-import org.mockito.Matchers;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import org.sentilo.common.domain.CatalogAlert;
@@ -130,12 +132,12 @@ public class ApiAlertControllerTest extends AbstractBaseTest {
           alert.setUpdatedAt(new Date());
         }
         return alerts;
-      }).when(alertService).getAlertsByEntities(Matchers.<Collection<String>>any(), Matchers.<Map<String, Object>>any());
+      }).when(alertService).getAlertsByEntities(anyCollection(), anyMap());
 
     final CatalogAlertResponseMessage response = controller.getAuthorizedAlerts(MOCK_ENTITY, Collections.<String, Object>emptyMap());
 
     verify(permissionService).getActivePermissions(MOCK_ENTITY);
-    verify(alertService).getAlertsByEntities(Matchers.<Collection<String>>any(), Matchers.<Map<String, Object>>any());
+    verify(alertService).getAlertsByEntities(anyCollection(), anyMap());
     Assert.assertEquals(CatalogResponseMessage.OK, response.getCode());
     Assert.assertTrue(!CollectionUtils.isEmpty(response.getAlerts()));
     Assert.assertTrue(response.getAlerts().size() == alerts.size());
@@ -148,7 +150,7 @@ public class ApiAlertControllerTest extends AbstractBaseTest {
     final CatalogAlertResponseMessage response = controller.getAuthorizedAlerts(MOCK_ENTITY, Collections.<String, Object>emptyMap());
 
     verify(permissionService).getActivePermissions(MOCK_ENTITY);
-    verify(alertService).getAlertsByEntities(Matchers.<Collection<String>>any(), Matchers.<Map<String, Object>>any());
+    verify(alertService).getAlertsByEntities(anyCollection(), anyMap());
     Assert.assertEquals(CatalogResponseMessage.OK, response.getCode());
     Assert.assertTrue(CollectionUtils.isEmpty(response.getAlerts()));
   }
@@ -176,7 +178,7 @@ public class ApiAlertControllerTest extends AbstractBaseTest {
   @Test
   public void backendExceptionWhenCreateAlerts() throws Exception {
     when(inputMessage.getAlerts()).thenReturn(generateRandomList(CatalogAlert.class));
-    doThrow(MockDataAccessException.class).when(alertService).insertAll(Matchers.<Collection<Alert>>any());
+    doThrow(MockDataAccessException.class).when(alertService).insertAll(anyCollection());
 
     final CatalogAlertResponseMessage response = controller.createAlerts(MOCK_ENTITY, inputMessage);
 
@@ -186,7 +188,7 @@ public class ApiAlertControllerTest extends AbstractBaseTest {
   @Test
   public void genericExceptionWhenCreateAlerts() throws Exception {
     when(inputMessage.getAlerts()).thenReturn(generateRandomList(CatalogAlert.class));
-    doThrow(NullPointerException.class).when(alertService).insertAll(Matchers.<Collection<Alert>>any());
+    doThrow(NullPointerException.class).when(alertService).insertAll(anyCollection());
 
     final CatalogAlertResponseMessage response = controller.createAlerts(MOCK_ENTITY, inputMessage);
 
@@ -202,7 +204,7 @@ public class ApiAlertControllerTest extends AbstractBaseTest {
         final ApiValidationResults results = (ApiValidationResults) invocation.getArguments()[1];
         results.addErrorMessage(MOCK_ERROR_MSG);
         return null;
-      }).when(validator).validate(Matchers.<List<Alert>>any(), any(ApiValidationResults.class), anyBoolean());
+      }).when(validator).validate(anyList(), any(ApiValidationResults.class), anyBoolean());
 
     final CatalogAlertResponseMessage response = controller.createAlerts(MOCK_ENTITY, inputMessage);
 
@@ -246,7 +248,7 @@ public class ApiAlertControllerTest extends AbstractBaseTest {
 
     Assert.assertEquals(CatalogResponseMessage.OK, response.getCode());
     verify(alertService, times(catalogAlerts.size())).find(any(Alert.class));
-    verify(alertService).updateAll(Matchers.<Collection<Alert>>any());
+    verify(alertService).updateAll(anyCollection());
   }
 
   @Test
@@ -265,7 +267,7 @@ public class ApiAlertControllerTest extends AbstractBaseTest {
     final CatalogAlertResponseMessage response = controller.deleteAlerts(MOCK_ENTITY, inputMessage);
 
     verify(alertService).deleteOwnAlerts(MOCK_ENTITY);
-    verify(alertService, times(0)).delete(Matchers.<Collection<Alert>>any());
+    verify(alertService, times(0)).delete(anyCollection());
     Assert.assertEquals(CatalogResponseMessage.OK, response.getCode());
   }
 
@@ -288,7 +290,7 @@ public class ApiAlertControllerTest extends AbstractBaseTest {
     final CatalogAlertResponseMessage response = controller.deleteAlerts(MOCK_ENTITY, inputMessage);
 
     verify(alertService).deleteOwnAlerts(MOCK_ENTITY);
-    verify(alertService, times(0)).delete(Matchers.<Collection<Alert>>any());
+    verify(alertService, times(0)).delete(anyCollection());
     Assert.assertEquals(CatalogResponseMessage.INTERNAL_SERVER_ERROR, response.getCode());
   }
 

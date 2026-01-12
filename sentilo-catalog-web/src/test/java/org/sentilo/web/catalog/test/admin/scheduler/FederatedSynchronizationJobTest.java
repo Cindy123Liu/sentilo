@@ -63,7 +63,10 @@ public class FederatedSynchronizationJobTest {
     job.syncFederatedServices();
 
     Assert.assertNotNull(SecurityContextHolder.getContext().getAuthentication());
-    Assert.assertEquals(Constants.BATCH_USER, SecurityContextHolder.getContext().getAuthentication().getName());
+    // The authentication principal is a CatalogUserDetails object, and getName() returns the username
+    final Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+    Assert.assertTrue(principal instanceof org.sentilo.web.catalog.security.CatalogUserDetails);
+    Assert.assertEquals(Constants.BATCH_USER, ((org.sentilo.web.catalog.security.CatalogUserDetails) principal).getUsername());
     verify(service).syncCatalogs();
   }
 

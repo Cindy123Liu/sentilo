@@ -30,8 +30,8 @@ package org.sentilo.web.catalog.domain;
 
 import java.io.Serializable;
 
-import javax.validation.constraints.Max;
-import javax.validation.constraints.Min;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 
 import org.sentilo.web.catalog.validator.ValidDateFormatPattern;
 import org.sentilo.web.catalog.validator.ValidTimeZone;

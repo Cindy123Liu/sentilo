@@ -32,7 +32,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
-import javax.annotation.PostConstruct;
+import jakarta.annotation.PostConstruct;
 
 import org.sentilo.agent.common.exception.IncompleteCatalogDataException;
 import org.sentilo.agent.relational.domain.CatalogAdditionalFields;

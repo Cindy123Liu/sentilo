@@ -32,8 +32,8 @@ import java.util.Arrays;
 import java.util.regex.Matcher;
 import java.util.regex.PatternSyntaxException;
 
-import javax.validation.ConstraintValidator;
-import javax.validation.ConstraintValidatorContext;
+import jakarta.validation.ConstraintValidator;
+import jakarta.validation.ConstraintValidatorContext;
 
 import org.hibernate.validator.internal.constraintvalidators.bv.PatternValidator;
 import org.sentilo.web.catalog.context.TenantContextHolder;

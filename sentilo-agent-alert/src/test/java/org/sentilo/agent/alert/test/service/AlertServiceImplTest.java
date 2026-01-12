@@ -28,10 +28,10 @@
  */
 package org.sentilo.agent.alert.test.service;
 
-import static org.mockito.Matchers.any;
-import static org.mockito.Matchers.anyCollectionOf;
-import static org.mockito.Matchers.anyString;
-import static org.mockito.Matchers.eq;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyCollection;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -44,7 +44,6 @@ import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
 import org.mockito.InjectMocks;
-import org.mockito.Matchers;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import org.sentilo.agent.alert.domain.InternalAlert;
@@ -102,7 +101,7 @@ public class AlertServiceImplTest {
 
     verify(mongoOps).find(any(Query.class), eq(InternalAlert.class), any(String.class));
     verify(factory, times(0)).build(anyString());
-    verify(repository, times(0)).synchronizeAlerts(anyCollectionOf(InternalAlert.class));
+    verify(repository, times(0)).synchronizeAlerts(anyCollection());
   }
 
   @Test
@@ -119,7 +118,7 @@ public class AlertServiceImplTest {
     verify(factory).build("/data/prov2/sensor2");
     verify(sare_1).addAlert(alerts.get(0));
     verify(sare_2).addAlert(alerts.get(1));
-    verify(repository, times(0)).synchronizeAlerts(Matchers.anyCollectionOf(InternalAlert.class));
+    verify(repository, times(0)).synchronizeAlerts(anyCollection());
   }
 
   @Test
@@ -136,7 +135,7 @@ public class AlertServiceImplTest {
     verify(factory).build("/data/prov2/sensor2");
     verify(sare_1).addAlert(alerts.get(0));
     verify(sare_2).addAlert(alerts.get(1));
-    verify(repository).synchronizeAlerts(Matchers.anyCollectionOf(InternalAlert.class));
+    verify(repository).synchronizeAlerts(anyCollection());
   }
 
   private List<InternalAlert> getInternalAlerts() {

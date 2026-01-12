@@ -28,8 +28,8 @@
  */
 package org.sentilo.web.catalog.interceptor;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 import org.sentilo.common.enums.HttpHeader;
 import org.sentilo.web.catalog.utils.CatalogUtils;
@@ -37,12 +37,12 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.util.StringUtils;
 import org.springframework.web.filter.AbstractRequestLoggingFilter;
-import org.springframework.web.servlet.handler.HandlerInterceptorAdapter;
+import org.springframework.web.servlet.HandlerInterceptor;
 
 /**
  * Custom class that performs logging operations before a request is handled by a controller.
  */
-public class RequestLoggingInterceptor extends HandlerInterceptorAdapter {
+public class RequestLoggingInterceptor implements HandlerInterceptor {
 
   private static final Logger LOGGER = LoggerFactory.getLogger(RequestLoggingInterceptor.class);
 

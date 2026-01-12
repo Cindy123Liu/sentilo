@@ -28,9 +28,10 @@
  */
 package org.sentilo.platform.client.test.service;
 
-import static org.mockito.Matchers.any;
-import static org.mockito.Matchers.eq;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -61,6 +62,7 @@ public class DefaultSubscribeServiceOperationsImplTest {
   @Before
   public void setUp() {
     MockitoAnnotations.initMocks(this);
+    when(restClient.get(any(RequestContext.class))).thenReturn("{}");
   }
 
   @Test
@@ -75,7 +77,7 @@ public class DefaultSubscribeServiceOperationsImplTest {
     service.get(message);
 
     verify(restClient).get(any(RequestContext.class));
-    verify(converter).unmarshal(any(String.class), eq(SubscriptionsOutputMessage.class));
+    verify(converter).unmarshal(eq("{}"), eq(SubscriptionsOutputMessage.class));
   }
 
   @Test

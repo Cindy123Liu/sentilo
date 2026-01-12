@@ -67,7 +67,7 @@ public class AlarmInputMessage implements PlatformClientInputMessage, PlatformSe
   public AlarmInputMessage(final String alertId) {
     super();
 
-    Assert.isTrue(StringUtils.hasText(alertId));
+    Assert.isTrue(StringUtils.hasText(alertId), "Alert ID must not be empty");
 
     this.alertId = alertId;
 
@@ -77,7 +77,7 @@ public class AlarmInputMessage implements PlatformClientInputMessage, PlatformSe
   public AlarmInputMessage(final String alarmId, final String message) {
     this(alarmId);
 
-    Assert.isTrue(StringUtils.hasText(message));
+    Assert.isTrue(StringUtils.hasText(message), "Message must not be empty");
 
     this.message = message;
   }

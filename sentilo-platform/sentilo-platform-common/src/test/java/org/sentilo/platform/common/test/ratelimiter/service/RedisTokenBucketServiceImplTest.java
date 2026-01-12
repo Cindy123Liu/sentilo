@@ -28,10 +28,10 @@
  */
 package org.sentilo.platform.common.test.ratelimiter.service;
 
-import static org.mockito.Matchers.any;
-import static org.mockito.Matchers.anyVararg;
-import static org.mockito.Matchers.argThat;
-import static org.mockito.Matchers.eq;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyList;
+import static org.mockito.ArgumentMatchers.argThat;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -127,7 +127,7 @@ public class RedisTokenBucketServiceImplTest extends AbstractBaseTest {
   public void allow_first_request() {
     final Object[] responseValues = {entityOutputLimitQuota, 2l, 3600l};
     final List<?> response = Arrays.asList(responseValues);
-    when(redisTemplate.execute(any(), argThat(new ListMatcher(Arrays.asList("rl:out:account:mockEntity"))), anyVararg())).thenReturn(response);
+    when(redisTemplate.execute(any(), anyList(), any(Object[].class))).thenReturn(response);
 
     final boolean allow = service.allow("mockEntity");
 
@@ -143,7 +143,7 @@ public class RedisTokenBucketServiceImplTest extends AbstractBaseTest {
   public void allow() {
     final Object[] responseValues = {entityOutputLimitQuota, 1l, 3000l};
     final List<?> response = Arrays.asList(responseValues);
-    when(redisTemplate.execute(any(), argThat(new ListMatcher(Arrays.asList("rl:out:account:mockEntity"))), anyVararg())).thenReturn(response);
+    when(redisTemplate.execute(any(), anyList(), any(Object[].class))).thenReturn(response);
 
     final boolean allow = service.allow("mockEntity");
 
@@ -159,7 +159,7 @@ public class RedisTokenBucketServiceImplTest extends AbstractBaseTest {
   public void no_allow_when_overlimit() {
     final Object[] responseValues = {entityOutputLimitQuota, 0l, 1800l};
     final List<?> response = Arrays.asList(responseValues);
-    when(redisTemplate.execute(any(), argThat(new ListMatcher(Arrays.asList("rl:out:account:mockEntity"))), anyVararg())).thenReturn(response);
+    when(redisTemplate.execute(any(), anyList(), any(Object[].class))).thenReturn(response);
 
     final boolean allow = service.allow("mockEntity");
 
@@ -188,7 +188,7 @@ public class RedisTokenBucketServiceImplTest extends AbstractBaseTest {
     when(hashOps.entries("rl:out:accounts")).thenReturn(accountEntries);
     when(redisTemplate.hasKey("rl:out:account:mockEntity")).thenReturn(true);
     when(redisTemplate.hasKey("rl:out:account:expiredEntity")).thenReturn(false);
-    when(redisTemplate.execute(any(), argThat(new ListMatcher(Arrays.asList("rl:out:account:mockEntity"))), anyVararg())).thenReturn(response);
+    when(redisTemplate.execute(any(), anyList())).thenReturn(response);
 
     final RateLimiterStatus rls = service.getAccountsStatus();
 

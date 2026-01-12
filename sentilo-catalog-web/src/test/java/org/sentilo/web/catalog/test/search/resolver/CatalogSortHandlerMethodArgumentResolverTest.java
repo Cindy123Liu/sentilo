@@ -30,8 +30,6 @@ package org.sentilo.web.catalog.test.search.resolver;
 
 import static org.mockito.Mockito.when;
 
-import javax.servlet.http.HttpServletRequest;
-
 import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
@@ -43,8 +41,10 @@ import org.sentilo.web.catalog.search.resolver.CatalogSortHandlerMethodArgumentR
 import org.springframework.core.MethodParameter;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.domain.Sort.Direction;
+import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.web.bind.support.WebDataBinderFactory;
 import org.springframework.web.context.request.NativeWebRequest;
+import org.springframework.web.context.request.ServletWebRequest;
 import org.springframework.web.method.support.ModelAndViewContainer;
 
 public class CatalogSortHandlerMethodArgumentResolverTest {
@@ -59,21 +59,19 @@ public class CatalogSortHandlerMethodArgumentResolverTest {
   private ModelAndViewContainer mavContainer;
 
   @Mock
-  private NativeWebRequest webRequest;
-
-  @Mock
   private WebDataBinderFactory binderFactory;
 
-  @Mock
-  private HttpServletRequest request;
+  private MockHttpServletRequest request;
+  private NativeWebRequest webRequest;
 
   @Before
   public void setUp() throws Exception {
     MockitoAnnotations.initMocks(this);
-    when(webRequest.getNativeRequest()).thenReturn(request);
-    when(request.getContextPath()).thenReturn("/sentilo-catalog-web");
-    when(request.getServletPath()).thenReturn("/");
-    when(request.getRequestURI()).thenReturn("/admin/users/list");
+    request = new MockHttpServletRequest();
+    request.setContextPath("/sentilo-catalog-web");
+    request.setServletPath("/");
+    request.setRequestURI("/admin/users/list");
+    webRequest = new ServletWebRequest(request);
 
     // Initializes static variables needed to resolve arguments
     new DefaultSearchFilterBuilderImpl();
@@ -89,8 +87,8 @@ public class CatalogSortHandlerMethodArgumentResolverTest {
 
   @Test
   public void resolveArgument() throws Exception {
-    when(webRequest.getParameter("page.sort")).thenReturn("2");
-    when(webRequest.getParameter("page.sort.dir")).thenReturn("DESC");
+    request.setParameter("page.sort", "2");
+    request.setParameter("page.sort.dir", "DESC");
 
     final Sort sort = resolver.resolveArgument(parameter, mavContainer, webRequest, binderFactory);
 

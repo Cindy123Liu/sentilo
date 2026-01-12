@@ -37,7 +37,7 @@ public class OrderValidator extends AbstractRequestMessageValidator<OrderInputMe
 
   @Override
   public void validateRequestMessageOnPut(final OrderInputMessage requestMessage) throws MessageValidationException {
-    Assert.notNull(requestMessage);
+    Assert.notNull(requestMessage, "Request message must not be null");
     if (!StringUtils.hasText(requestMessage.getOrder())) {
       throw new MessageValidationException("To publish an order is mandatory to inform the order content");
     }

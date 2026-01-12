@@ -65,7 +65,7 @@ public class MessageListenerImplTest {
 
   @Test
   public void controlledExceptionWhenDoWithMessage() {
-    doThrow(Exception.class).when(activityMonitorService).process(eventMessage);
+    doThrow(RuntimeException.class).when(activityMonitorService).process(eventMessage);
 
     listener.doWithMessage(eventMessage);
 

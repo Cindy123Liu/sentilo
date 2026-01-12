@@ -71,7 +71,7 @@ public abstract class AbstractBaseTest {
     return randomMap;
   }
 
-  protected class EqualListSizeQueryMatcher<E> extends ArgumentMatcher<List<E>> {
+  protected class EqualListSizeQueryMatcher<E> implements ArgumentMatcher<List<E>> {
 
     private final Integer size;
 
@@ -79,16 +79,13 @@ public abstract class AbstractBaseTest {
       this.size = size;
     }
 
-    @SuppressWarnings("unchecked")
     @Override
-    public boolean matches(final Object obj) {
-      final List<E> objects = (List<E>) obj;
-
-      return objects.size() == size;
+    public boolean matches(final List<E> objects) {
+      return objects != null && objects.size() == size;
     }
   }
 
-  protected class ListMatcher extends ArgumentMatcher<List<String>> {
+  protected class ListMatcher implements ArgumentMatcher<List<String>> {
 
     private final List<String> items;
 
@@ -96,10 +93,8 @@ public abstract class AbstractBaseTest {
       this.items = items;
     }
 
-    @SuppressWarnings("unchecked")
     @Override
-    public boolean matches(final Object argument) {
-      final List<String> values = (List<String>) argument;
+    public boolean matches(final List<String> values) {
       boolean matches = !CollectionUtils.isEmpty(values) && (values.size() == items.size());
 
       if (matches) {

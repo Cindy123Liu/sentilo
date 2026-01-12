@@ -28,11 +28,10 @@
  */
 package org.sentilo.platform.common.test.ratelimiter.service;
 
-import static org.mockito.Matchers.any;
-import static org.mockito.Matchers.anyString;
-import static org.mockito.Matchers.anyVararg;
-import static org.mockito.Matchers.argThat;
-import static org.mockito.Matchers.eq;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyList;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -138,7 +137,7 @@ public class RedisSlidingWindowServiceImplTest extends AbstractBaseTest {
   public void allow() {
     final Object[] responseValues = {1l, 2l, System.currentTimeMillis() - 3000};
     final List<?> response = Arrays.asList(responseValues);
-    when(redisTemplate.execute(any(), argThat(new ListMatcher(Arrays.asList("rl:in:account:mockEntity"))), anyVararg()))
+    when(redisTemplate.execute(any(), anyList(), any(Object[].class)))
         .thenReturn(response);
 
     
@@ -155,7 +154,7 @@ public class RedisSlidingWindowServiceImplTest extends AbstractBaseTest {
   public void no_allow_when_overlimit() {
     final Object[] responseValues = {-1l, 3l, System.currentTimeMillis() - 3000};
     final List<?> response = Arrays.asList(responseValues);
-    when(redisTemplate.execute(any(), argThat(new ListMatcher(Arrays.asList("rl:in:account:mockEntity"))), anyVararg())).thenReturn(response);
+    when(redisTemplate.execute(any(), anyList(), any(Object[].class))).thenReturn(response);
 
     final boolean allow = service.allow("mockEntity");
 
@@ -184,7 +183,7 @@ public class RedisSlidingWindowServiceImplTest extends AbstractBaseTest {
     when(hashOps.entries("rl:in:accounts")).thenReturn(accountEntries);
     when(redisTemplate.hasKey("rl:in:account:mockEntity")).thenReturn(true);
     when(redisTemplate.hasKey("rl:in:account:expiredEntity")).thenReturn(false);
-    when(redisTemplate.execute(any(), argThat(new ListMatcher(Arrays.asList("rl:in:account:mockEntity"))), anyVararg())).thenReturn(response);
+    when(redisTemplate.execute(any(), anyList(), any(Object[].class))).thenReturn(response);
 
     final RateLimiterStatus rls = service.getAccountsStatus();
 

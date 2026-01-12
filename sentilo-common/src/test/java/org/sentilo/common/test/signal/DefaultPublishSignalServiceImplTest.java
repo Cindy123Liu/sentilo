@@ -28,8 +28,8 @@
  */
 package org.sentilo.common.test.signal;
 
-import static org.mockito.Matchers.argThat;
-import static org.mockito.Matchers.eq;
+import static org.mockito.ArgumentMatchers.argThat;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.verify;
 
 import org.junit.Before;
@@ -81,7 +81,7 @@ public class DefaultPublishSignalServiceImplTest {
     verify(redisTemplate).convertAndSend(eq(SentiloConstants.INTERNAL_SIGNALS_TOPIC), argThat(new StringContainsMatcher(valuesToMatch)));
   }
 
-  class StringContainsMatcher extends ArgumentMatcher<String> {
+  class StringContainsMatcher implements ArgumentMatcher<String> {
 
     private final String[] values;
 
@@ -90,8 +90,7 @@ public class DefaultPublishSignalServiceImplTest {
     }
 
     @Override
-    public boolean matches(final Object obj) {
-      final String message = (String) obj;
+    public boolean matches(final String message) {
       boolean matches = true;
       for (final String value : values) {
         matches &= message.contains(value);

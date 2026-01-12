@@ -1,7 +1,7 @@
 /*
  * Sentilo
  *
- * Original version 1.4 Copyright (C) 2013 Institut Municipal d’Informàtica, Ajuntament de
+ * Original version 1.4 Copyright (C) 2013 Institut Municipal d'Informàtica, Ajuntament de
  * Barcelona. Modified by Opentrends adding support for multitenant deployments and SaaS.
  * Modifications on version 1.5 Copyright (C) 2015 Opentrends Solucions i Sistemes, S.L.
  *
@@ -36,19 +36,17 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 
 import org.junit.After;
 import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
-import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+import org.mockito.MockedStatic;
+import org.mockito.Mockito;
 import org.mockito.MockitoAnnotations;
-import org.powermock.api.mockito.PowerMockito;
-import org.powermock.core.classloader.annotations.PrepareForTest;
-import org.powermock.modules.junit4.PowerMockRunner;
 import org.sentilo.common.utils.SentiloConstants;
 import org.sentilo.web.catalog.context.DataTablesContextHolder;
 import org.sentilo.web.catalog.context.DataTablesContextImpl;
@@ -65,8 +63,6 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
 
-@RunWith(PowerMockRunner.class)
-@PrepareForTest(SearchFilterUtils.class)
 public class DefaultSearchFilterBuilderImplTest {
 
   private final String mockTenant = "mockTenant";
@@ -104,7 +100,7 @@ public class DefaultSearchFilterBuilderImplTest {
 
   @Before
   public void setUp() throws Exception {
-    MockitoAnnotations.initMocks(this);
+    MockitoAnnotations.openMocks(this);
 
     final Map<String, Object> dictionary = new HashMap<String, Object>();
     dictionary.put("Static", 0);
@@ -134,62 +130,65 @@ public class DefaultSearchFilterBuilderImplTest {
 
   @Test
   public void testBuildSearchParams() {
-    PowerMockito.mockStatic(SearchFilterUtils.class);
-    when(SearchFilterUtils.getListColumns(request)).thenReturn(columns);
-    when(request.getParameter("tableName")).thenReturn("mockTable");
-    final SearchFilter result = search.buildSearchFilter(request, pageable, "Mobi", userDetailsService);
-    Assert.assertEquals(1, result.getParams().get("mobile"));
-
+    try (MockedStatic<SearchFilterUtils> mockedSearchFilterUtils = Mockito.mockStatic(SearchFilterUtils.class)) {
+      mockedSearchFilterUtils.when(() -> SearchFilterUtils.getListColumns(request)).thenReturn(columns);
+      when(request.getParameter("tableName")).thenReturn("mockTable");
+      final SearchFilter result = search.buildSearchFilter(request, pageable, "Mobi", userDetailsService);
+      Assert.assertEquals(1, result.getParams().get("mobile"));
+    }
   }
 
   @Test
   public void testFilterContainsTenant() {
     System.setProperty(SentiloConstants.SENTILO_MULTITENANT_PROP_KEY, Boolean.TRUE.toString());
-    PowerMockito.mockStatic(SearchFilterUtils.class);
-    when(SearchFilterUtils.getListColumns(request)).thenReturn(columns);
-    when(request.getParameter("tableName")).thenReturn("mockTable").thenReturn("sensorTypeTable");
+    try (MockedStatic<SearchFilterUtils> mockedSearchFilterUtils = Mockito.mockStatic(SearchFilterUtils.class)) {
+      mockedSearchFilterUtils.when(() -> SearchFilterUtils.getListColumns(request)).thenReturn(columns);
+      when(request.getParameter("tableName")).thenReturn("mockTable").thenReturn("sensorTypeTable");
 
-    // First request: dataTable requested is named mockTable
-    SearchFilter result = search.buildSearchFilter(request, pageable, "Mobi", userDetailsService);
-    Assert.assertTrue(result.getAndParams().containsKey("tenantsListVisible"));
+      // First request: dataTable requested is named mockTable
+      SearchFilter result = search.buildSearchFilter(request, pageable, "Mobi", userDetailsService);
+      Assert.assertTrue(result.getAndParams().containsKey("tenantsListVisible"));
 
-    // Second request: dataTable requested is named sensorTypeTable
-    result = search.buildSearchFilter(request, pageable, "Mobi", userDetailsService);
-    Assert.assertFalse(result.getAndParams().containsKey("tenantsListVisible"));
+      // Second request: dataTable requested is named sensorTypeTable
+      result = search.buildSearchFilter(request, pageable, "Mobi", userDetailsService);
+      Assert.assertFalse(result.getAndParams().containsKey("tenantsListVisible"));
+    }
   }
 
   @Test
   public void testBuildSearchFilter_with_sectorial_user() {
-    PowerMockito.mockStatic(SearchFilterUtils.class);
-    when(SearchFilterUtils.getListColumns(request)).thenReturn(columns);
-    when(request.getParameter("tableName")).thenReturn("mockTable").thenReturn("sensorTypeTable");
-    when(userDetails.isSectorialUser()).thenReturn(true);
-    when(userDetails.getSectors()).thenReturn(Arrays.asList("sector_1"));
+    try (MockedStatic<SearchFilterUtils> mockedSearchFilterUtils = Mockito.mockStatic(SearchFilterUtils.class)) {
+      mockedSearchFilterUtils.when(() -> SearchFilterUtils.getListColumns(request)).thenReturn(columns);
+      when(request.getParameter("tableName")).thenReturn("mockTable").thenReturn("sensorTypeTable");
+      when(userDetails.isSectorialUser()).thenReturn(true);
+      when(userDetails.getSectors()).thenReturn(Arrays.asList("sector_1"));
 
-    // First request: dataTable requested is named mockTable
-    SearchFilter result = search.buildSearchFilter(request, pageable, "Mobi", userDetailsService);
-    Assert.assertTrue(result.getAndParams().containsKey("sectors.sectorId"));
+      // First request: dataTable requested is named mockTable
+      SearchFilter result = search.buildSearchFilter(request, pageable, "Mobi", userDetailsService);
+      Assert.assertTrue(result.getAndParams().containsKey("sectors.sectorId"));
 
-    // Second request: dataTable requested is named sensorTypeTable
-    result = search.buildSearchFilter(request, pageable, "Mobi", userDetailsService);
-    Assert.assertFalse(result.getAndParams().containsKey("sectors.sectorId"));
+      // Second request: dataTable requested is named sensorTypeTable
+      result = search.buildSearchFilter(request, pageable, "Mobi", userDetailsService);
+      Assert.assertFalse(result.getAndParams().containsKey("sectors.sectorId"));
+    }
   }
 
   @Test
   public void testRoleUserRequestUserList() {
     System.setProperty(SentiloConstants.SENTILO_MULTITENANT_PROP_KEY, Boolean.TRUE.toString());
-    PowerMockito.mockStatic(SearchFilterUtils.class);
-    when(SearchFilterUtils.getListColumns(request)).thenReturn(columns);
-    when(request.getParameter("tableName")).thenReturn("userTable");
-    when(userDetails.isSuperAdminUser()).thenReturn(true).thenReturn(false);
+    try (MockedStatic<SearchFilterUtils> mockedSearchFilterUtils = Mockito.mockStatic(SearchFilterUtils.class)) {
+      mockedSearchFilterUtils.when(() -> SearchFilterUtils.getListColumns(request)).thenReturn(columns);
+      when(request.getParameter("tableName")).thenReturn("userTable");
+      when(userDetails.isSuperAdminUser()).thenReturn(true).thenReturn(false);
 
-    // First request: user is super-admin
-    SearchFilter result = search.buildSearchFilter(request, pageable, "Mobi", userDetailsService);
-    Assert.assertFalse(result.getAndParams().containsKey("tenantsAuth"));
+      // First request: user is super-admin
+      SearchFilter result = search.buildSearchFilter(request, pageable, "Mobi", userDetailsService);
+      Assert.assertFalse(result.getAndParams().containsKey("tenantsAuth"));
 
-    // Second request: user isn't super-admin
-    result = search.buildSearchFilter(request, pageable, "Mobi", userDetailsService);
-    Assert.assertTrue(result.getAndParams().containsKey("tenantsListVisible"));
+      // Second request: user isn't super-admin
+      result = search.buildSearchFilter(request, pageable, "Mobi", userDetailsService);
+      Assert.assertTrue(result.getAndParams().containsKey("tenantsListVisible"));
+    }
   }
 
   @Test

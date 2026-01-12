@@ -28,8 +28,8 @@
  */
 package org.sentilo.web.catalog.test.listener;
 
-import static org.mockito.Matchers.any;
-import static org.mockito.Matchers.argThat;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.argThat;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -220,7 +220,7 @@ public class ComponentEventListenerTest {
     verify(location).setCoordinates(expectedCoordinates);
   }
 
-  class LocationMatcher extends ArgumentMatcher<Location> {
+  class LocationMatcher implements ArgumentMatcher<Location> {
 
     final Location expected;
 
@@ -229,9 +229,7 @@ public class ComponentEventListenerTest {
     }
 
     @Override
-    public boolean matches(final Object obj) {
-      final Location actual = (Location) obj;
-
+    public boolean matches(final Location actual) {
       return Arrays.equals(expected.getCoordinates(), actual.getCoordinates());
     }
 

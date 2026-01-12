@@ -28,8 +28,8 @@
  */
 package org.sentilo.common.test.listener;
 
-import static org.mockito.Matchers.any;
-import static org.mockito.Matchers.eq;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -86,7 +86,7 @@ public class RedisSubscriptionMonitorTest {
 
   @Test
   public void start() {
-    ReflectionTestUtils.setField(listenerContainer, "afterPropertiesSet", true);
+    when(listenerContainer.isActive()).thenReturn(true);
     when(listenerContainer.isRunning()).thenReturn(true);
 
     monitor.start();

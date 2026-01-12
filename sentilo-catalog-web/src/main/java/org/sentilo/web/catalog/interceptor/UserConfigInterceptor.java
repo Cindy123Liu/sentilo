@@ -28,8 +28,8 @@
  */
 package org.sentilo.web.catalog.interceptor;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 import org.sentilo.web.catalog.service.UserConfigService;
 import org.springframework.beans.factory.annotation.Autowired;

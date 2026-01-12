@@ -28,7 +28,7 @@
  */
 package org.sentilo.platform.client.core;
 
-import javax.annotation.PostConstruct;
+import jakarta.annotation.PostConstruct;
 
 import org.sentilo.common.rest.RESTClient;
 import org.sentilo.platform.client.core.service.AlarmServiceOperations;

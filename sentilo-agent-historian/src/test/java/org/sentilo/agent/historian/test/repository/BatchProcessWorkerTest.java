@@ -28,8 +28,8 @@
  */
 package org.sentilo.agent.historian.test.repository;
 
-import static org.mockito.Matchers.anyString;
-import static org.mockito.Matchers.argThat;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.argThat;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -119,11 +119,11 @@ public class BatchProcessWorkerTest {
     return resources;
   }
 
-  class PathRequestContextMatcher extends ArgumentMatcher<RequestContext> {
+  class PathRequestContextMatcher implements ArgumentMatcher<RequestContext> {
 
     @Override
-    public boolean matches(final Object argument) {
-      final RequestContext rc = (RequestContext) argument;
+    public boolean matches(final RequestContext rc) {
+      
       return "/api/put?details".equals(rc.getPath());
     }
 

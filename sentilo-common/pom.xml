@@ -88,6 +88,17 @@
 		    <groupId>net.javacrumbs.shedlock</groupId>
 		    <artifactId>shedlock-provider-mongo</artifactId>
 		    <version>${shedlock.version}</version>
-		</dependency>		
+		</dependency>
+		<!-- JUnit and Mockito for test utility classes in main source folder -->
+		<dependency>
+			<groupId>junit</groupId>
+			<artifactId>junit</artifactId>
+			<version>4.13.2</version>
+		</dependency>
+		<dependency>
+			<groupId>org.mockito</groupId>
+			<artifactId>mockito-core</artifactId>
+			<version>5.8.0</version>
+		</dependency>
 	</dependencies>
 </project>

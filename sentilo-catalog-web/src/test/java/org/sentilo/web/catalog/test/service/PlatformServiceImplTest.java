@@ -28,7 +28,7 @@
  */
 package org.sentilo.web.catalog.test.service;
 
-import static org.mockito.Matchers.argThat;
+import static org.mockito.ArgumentMatchers.argThat;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -136,7 +136,7 @@ public class PlatformServiceImplTest {
     verify(restClient).get(argThat(new PathRequestContextMatcher("admin/metrics")));
   }
 
-  class PathRequestContextMatcher extends ArgumentMatcher<RequestContext> {
+  class PathRequestContextMatcher implements ArgumentMatcher<RequestContext> {
 
     final String path;
 
@@ -145,8 +145,8 @@ public class PlatformServiceImplTest {
     }
 
     @Override
-    public boolean matches(final Object argument) {
-      final RequestContext rc = (RequestContext) argument;
+    public boolean matches(final RequestContext rc) {
+      
       return path.equals(rc.getPath());
     }
 

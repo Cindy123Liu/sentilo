@@ -65,7 +65,7 @@ public class MessageListenerImplTest {
 
   @Test
   public void controlledExceptionWhenDoWithMessage() {
-    doThrow(Exception.class).when(historianMonitorService).process(eventMessage);
+    doThrow(RuntimeException.class).when(historianMonitorService).process(eventMessage);
 
     listener.doWithMessage(eventMessage);
 

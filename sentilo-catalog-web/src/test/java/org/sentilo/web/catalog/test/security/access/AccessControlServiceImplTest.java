@@ -28,7 +28,7 @@
  */
 package org.sentilo.web.catalog.test.security.access;
 
-import static org.mockito.Matchers.any;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 
 import java.util.Set;

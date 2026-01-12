@@ -28,8 +28,8 @@
  */
 package org.sentilo.web.catalog.test.service;
 
-import static org.mockito.Matchers.argThat;
-import static org.mockito.Matchers.eq;
+import static org.mockito.ArgumentMatchers.argThat;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.verify;
 
 import java.util.Arrays;
@@ -89,7 +89,7 @@ public class AbstractBaseCrudServiceImplTest extends AbstractBaseServiceImplTest
     }
   }
 
-  class FromToQueryMatcher extends ArgumentMatcher<Query> {
+  class FromToQueryMatcher implements ArgumentMatcher<Query> {
 
     private final Long from;
     private final Long to;
@@ -100,8 +100,8 @@ public class AbstractBaseCrudServiceImplTest extends AbstractBaseServiceImplTest
     }
 
     @Override
-    public boolean matches(final Object obj) {
-      final Query query = (Query) obj;
+    public boolean matches(final Query query) {
+      
       final boolean matchesPage = query.getLimit() == Constants.DEFAULT_CHART_POINTS_NUMBER && query.getSkip() == 0;
       final boolean matchesSort = query.getSortObject().toString().equals("Document{{timestamp=-1}}");
       final boolean matchesQuery =
@@ -113,7 +113,7 @@ public class AbstractBaseCrudServiceImplTest extends AbstractBaseServiceImplTest
 
   }
 
-  class SearchFilterQueryMatcher extends ArgumentMatcher<Query> {
+  class SearchFilterQueryMatcher implements ArgumentMatcher<Query> {
 
     private final SearchFilter filter;
 
@@ -122,8 +122,8 @@ public class AbstractBaseCrudServiceImplTest extends AbstractBaseServiceImplTest
     }
 
     @Override
-    public boolean matches(final Object obj) {
-      final Query query = (Query) obj;
+    public boolean matches(final Query query) {
+      
       final String sQuery = query.getQueryObject().toString();
 
       boolean matchesAndParams = true;
@@ -146,7 +146,7 @@ public class AbstractBaseCrudServiceImplTest extends AbstractBaseServiceImplTest
 
   }
 
-  class ParamInMatcher extends ArgumentMatcher<Query> {
+  class ParamInMatcher implements ArgumentMatcher<Query> {
 
     private final String paramName;
     private final Object[] values;
@@ -157,8 +157,8 @@ public class AbstractBaseCrudServiceImplTest extends AbstractBaseServiceImplTest
     }
 
     @Override
-    public boolean matches(final Object obj) {
-      final Query query = (Query) obj;
+    public boolean matches(final Query query) {
+      
       final String sQuery = query.getQueryObject().toString();
       final String sequenceToCheck = buildEqSequenceToCheck(paramName, Collections.singletonMap(paramName, values));
 
@@ -166,7 +166,7 @@ public class AbstractBaseCrudServiceImplTest extends AbstractBaseServiceImplTest
     }
   }
 
-  class UpdateQueryMatcher extends ArgumentMatcher<Update> {
+  class UpdateQueryMatcher implements ArgumentMatcher<Update> {
 
     private final Map<String, Object> fieldsAndValues;
 
@@ -175,8 +175,7 @@ public class AbstractBaseCrudServiceImplTest extends AbstractBaseServiceImplTest
     }
 
     @Override
-    public boolean matches(final Object obj) {
-      final Update update = (Update) obj;
+    public boolean matches(final Update update) {
       final Set<Entry<String, Object>> updateEntrys = update.getUpdateObject().entrySet();
       boolean match = true;
       final Iterator<String> fieldIterator = fieldsAndValues.keySet().iterator();

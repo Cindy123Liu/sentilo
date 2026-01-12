@@ -39,8 +39,8 @@ public class SubscribeValidator extends AbstractRequestMessageValidator<Subscrib
   @Override
   public void validateRequestMessageOnPut(final SubscribeInputMessage requestMessage) throws MessageValidationException {
 
-    Assert.notNull(requestMessage);
-    Assert.notNull(requestMessage.getSubscription());
+    Assert.notNull(requestMessage, "Request message must not be null");
+    Assert.notNull(requestMessage.getSubscription(), "Subscription must not be null");
     final Subscription subscription = requestMessage.getSubscription();
     if (subscription.getType() == null) {
       throw new MessageValidationException("To register a subscription is mandatory to fill in the type of the subscription");

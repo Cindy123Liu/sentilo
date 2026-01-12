@@ -37,7 +37,7 @@ public class CatalogValidator extends AbstractRequestMessageValidator<CatalogInp
 
   @Override
   public void validateRequestMessageOnPost(final CatalogInputMessage requestMessage) throws MessageValidationException {
-    Assert.notNull(requestMessage);
+    Assert.notNull(requestMessage, "Request message must not be null");
 
     if (CollectionUtils.isEmpty(requestMessage.getSensors())) {
       throw new MessageValidationException("To insert sensors is mandatory to inform the sensors");

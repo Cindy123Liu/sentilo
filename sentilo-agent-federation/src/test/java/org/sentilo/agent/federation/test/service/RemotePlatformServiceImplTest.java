@@ -28,7 +28,7 @@
  */
 package org.sentilo.agent.federation.test.service;
 
-import static org.mockito.Matchers.argThat;
+import static org.mockito.ArgumentMatchers.argThat;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -115,7 +115,7 @@ public class RemotePlatformServiceImplTest {
     verify(remoteRestClient, times(2)).delete(argThat(new RequestContextMatcher("subscribe/data/prov", MOCK_ENDPOINT, MOCK_TOKEN)));
   }
 
-  class RequestContextMatcher extends ArgumentMatcher<RequestContext> {
+  class RequestContextMatcher implements ArgumentMatcher<RequestContext> {
 
     private final String path;
     private final String endpoint;
@@ -128,8 +128,8 @@ public class RemotePlatformServiceImplTest {
     }
 
     @Override
-    public boolean matches(final Object argument) {
-      final RequestContext rc = (RequestContext) argument;
+    public boolean matches(final RequestContext rc) {
+      
       final boolean matchesPath = StringUtils.hasText(rc.getPath()) && rc.getPath().startsWith(path);
       final boolean matchesEndpoint = StringUtils.hasText(rc.getHost()) && rc.getHost().startsWith(endpoint);
       final boolean matchesToken = StringUtils.hasText(rc.getIdentityToken()) && rc.getIdentityToken().startsWith(token);

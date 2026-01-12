@@ -33,8 +33,8 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.validation.Valid;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.validation.Valid;
 
 import org.sentilo.common.utils.SentiloUtils;
 import org.sentilo.web.catalog.controller.BaseComponentController;

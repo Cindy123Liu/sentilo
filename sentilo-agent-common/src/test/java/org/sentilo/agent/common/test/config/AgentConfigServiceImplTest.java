@@ -28,8 +28,8 @@
  */
 package org.sentilo.agent.common.test.config;
 
-import static org.mockito.Matchers.anyMapOf;
-import static org.mockito.Matchers.anyString;
+import static org.mockito.ArgumentMatchers.anyMap;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.verify;
 
 import java.util.Map;
@@ -86,7 +86,7 @@ public class AgentConfigServiceImplTest {
   @Test
   public void save() {
     service.save();
-    verify(repository).saveModuleConfig(anyString(), anyMapOf(String.class, Object.class));
+    verify(repository).saveModuleConfig(anyString(), anyMap());
   }
 
 }

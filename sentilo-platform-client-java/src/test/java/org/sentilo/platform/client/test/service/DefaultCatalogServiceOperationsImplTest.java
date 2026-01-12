@@ -28,8 +28,8 @@
  */
 package org.sentilo.platform.client.test.service;
 
-import static org.mockito.Matchers.any;
-import static org.mockito.Matchers.eq;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -72,6 +72,7 @@ public class DefaultCatalogServiceOperationsImplTest {
   @Before
   public void setUp() {
     MockitoAnnotations.initMocks(this);
+    when(restClient.get(any(RequestContext.class))).thenReturn("{}");
   }
 
   @Test
@@ -79,7 +80,7 @@ public class DefaultCatalogServiceOperationsImplTest {
     service.getSensors(message);
 
     verify(restClient).get(any(RequestContext.class));
-    verify(converter).unmarshal(any(String.class), eq(CatalogOutputMessage.class));
+    verify(converter).unmarshal(eq("{}"), eq(CatalogOutputMessage.class));
   }
 
   @Test
@@ -117,7 +118,7 @@ public class DefaultCatalogServiceOperationsImplTest {
     service.getAuthorizedAlerts(alertsMessage);
 
     verify(restClient).get(any(RequestContext.class));
-    verify(converter).unmarshal(any(String.class), eq(CatalogAlertOutputMessage.class));
+    verify(converter).unmarshal(eq("{}"), eq(CatalogAlertOutputMessage.class));
   }
 
   @Test

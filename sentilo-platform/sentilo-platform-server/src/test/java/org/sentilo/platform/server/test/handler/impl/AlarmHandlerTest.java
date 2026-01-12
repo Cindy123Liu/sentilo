@@ -28,7 +28,7 @@
  */
 package org.sentilo.platform.server.test.handler.impl;
 
-import static org.mockito.Matchers.anyString;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -90,6 +90,8 @@ public class AlarmHandlerTest extends AbstractBaseHandlerTest {
     when(authorizationService.hasAccessToRead(anyString(), anyString())).thenReturn(true);
     when(authorizationService.hasAccessToWrite(anyString(), anyString())).thenReturn(true);
     when(entityMetadataRepository.getEntityMetadataFromId(anyString())).thenReturn(entityMetadataMessage);
+    when(service.getAlertOwner(anyString())).thenReturn(PROVIDER1);
+    when(message.getEntityOwner()).thenReturn(PROVIDER1);
   }
 
   @Test

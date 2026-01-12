@@ -37,14 +37,14 @@ public class CatalogAlertValidator extends AbstractRequestMessageValidator<Catal
 
   @Override
   public void validateRequestMessageOnPut(final CatalogAlertInputMessage requestMessage) throws MessageValidationException {
-    Assert.notNull(requestMessage);
+    Assert.notNull(requestMessage, "Request message must not be null");
     validateAlertsNotEmpty(requestMessage);
     super.validateRequestMessageOnPut(requestMessage);
   }
 
   @Override
   public void validateRequestMessageOnPost(final CatalogAlertInputMessage requestMessage) throws MessageValidationException {
-    Assert.notNull(requestMessage);
+    Assert.notNull(requestMessage, "Request message must not be null");
     validateAlertsNotEmpty(requestMessage);
     super.validateRequestMessageOnPost(requestMessage);
   }

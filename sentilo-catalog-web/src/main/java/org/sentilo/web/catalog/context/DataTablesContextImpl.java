@@ -28,7 +28,7 @@
  */
 package org.sentilo.web.catalog.context;
 
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 
 import org.sentilo.web.catalog.utils.Constants;
 

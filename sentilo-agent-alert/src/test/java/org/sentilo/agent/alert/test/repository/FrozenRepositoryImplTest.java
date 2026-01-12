@@ -28,10 +28,10 @@
  */
 package org.sentilo.agent.alert.test.repository;
 
-import static org.mockito.Matchers.any;
-import static org.mockito.Matchers.anyString;
-import static org.mockito.Matchers.anyVararg;
-import static org.mockito.Matchers.eq;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -173,7 +173,7 @@ public class FrozenRepositoryImplTest {
     verify(vOperations).get(eq(lastSyncKey));
     verify(operations).add(eq(sortedSetKey), any(String.class), any(Double.class));
     verify(operations).scan(eq(sortedSetKey), eq(ScanOptions.NONE));
-    verify(operations, times(0)).remove(eq(sortedSetKey), anyVararg());
+    verify(operations, times(0)).remove(eq(sortedSetKey), any());
     verify(vOperations).set(eq(lastSyncKey), any(String.class));
   }
 
@@ -200,7 +200,7 @@ public class FrozenRepositoryImplTest {
     verify(vOperations).get(eq(lastSyncKey));
     verify(operations).add(eq(sortedSetKey), any(String.class), any(Double.class));
     verify(operations).scan(eq(sortedSetKey), eq(ScanOptions.NONE));
-    verify(operations).remove(eq(sortedSetKey), anyVararg());
+    verify(operations).remove(eq(sortedSetKey), any(Object[].class));
     verify(vOperations).set(eq(lastSyncKey), any(String.class));
     verify(scanCursor).close();
   }

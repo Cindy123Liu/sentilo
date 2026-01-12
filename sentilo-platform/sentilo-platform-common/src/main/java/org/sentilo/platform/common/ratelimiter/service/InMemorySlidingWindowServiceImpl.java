@@ -39,7 +39,7 @@ import java.util.concurrent.ConcurrentMap;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.locks.Lock;
 
-import javax.annotation.PostConstruct;
+import jakarta.annotation.PostConstruct;
 
 import org.sentilo.platform.common.ratelimiter.QuotaContext;
 import org.sentilo.platform.common.ratelimiter.QuotaContextHolder;

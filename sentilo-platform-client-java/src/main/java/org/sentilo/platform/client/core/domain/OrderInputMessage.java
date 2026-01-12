@@ -53,7 +53,7 @@ public class OrderInputMessage implements PlatformClientInputMessage, PlatformSe
 
   public OrderInputMessage(final String providerId, final String sensorId) {
     super();
-    Assert.isTrue(StringUtils.hasText(providerId));
+    Assert.isTrue(StringUtils.hasText(providerId), "Provider ID must not be empty");
 
     this.providerId = providerId;
     this.sensorId = sensorId;
@@ -98,8 +98,8 @@ public class OrderInputMessage implements PlatformClientInputMessage, PlatformSe
   public OrderInputMessage(final String providerId, final String sensorId, final OrderMessage order) {
     this(providerId, sensorId);
 
-    Assert.notNull(order);
-    Assert.isTrue(StringUtils.hasText(order.getOrder()));
+    Assert.notNull(order, "Order must not be null");
+    Assert.isTrue(StringUtils.hasText(order.getOrder()), "Order content must not be empty");
 
     this.order = order;
   }

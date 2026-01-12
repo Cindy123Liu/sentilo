@@ -28,8 +28,8 @@
  */
 package org.sentilo.web.catalog.test.admin.scheduler;
 
-import static org.mockito.Matchers.anyListOf;
-import static org.mockito.Matchers.anyString;
+import static org.mockito.ArgumentMatchers.anyList;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.atLeast;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -78,12 +78,16 @@ public class ActiveSubscriptionsSynchronizationJobTest {
   @Test
   public void syncActiveSubscriptionsTest1() {
 
+    final Application app = Mockito.mock(Application.class);
+    when(app.getId()).thenReturn("app1");
     final List<Application> aMockList = new ArrayList<Application>();
-    aMockList.add(Mockito.mock(Application.class));
+    aMockList.add(app);
     when(applicationService.findAll()).thenReturn(aMockList);
 
+    final Provider provider = Mockito.mock(Provider.class);
+    when(provider.getId()).thenReturn("provider1");
     final List<Provider> pMockList = new ArrayList<Provider>();
-    pMockList.add(Mockito.mock(Provider.class));
+    pMockList.add(provider);
     when(providerService.findAll()).thenReturn(pMockList);
 
     job.syncActiveSubscriptions();
@@ -91,18 +95,22 @@ public class ActiveSubscriptionsSynchronizationJobTest {
     verify(providerService).findAll();
     verify(applicationService).findAll();
     verify(platformService, atLeast(2)).getActiveSubscriptions(anyString());
-    verify(activeSubscriptionsService).insertAll(anyListOf(ActiveSubscription.class));
+    verify(activeSubscriptionsService).insertAll(anyList());
   }
 
   @Test
   public void syncActiveSubscriptionsTest2() {
 
+    final Application app = Mockito.mock(Application.class);
+    when(app.getId()).thenReturn("app1");
     final List<Application> aMockList = new ArrayList<Application>();
-    aMockList.add(Mockito.mock(Application.class));
+    aMockList.add(app);
     when(applicationService.findAll()).thenReturn(aMockList);
 
+    final Provider provider = Mockito.mock(Provider.class);
+    when(provider.getId()).thenReturn("provider1");
     final List<Provider> pMockList = new ArrayList<Provider>();
-    pMockList.add(Mockito.mock(Provider.class));
+    pMockList.add(provider);
     when(providerService.findAll()).thenReturn(pMockList);
 
     final List<Subscription> subscriptions = new ArrayList<Subscription>();
@@ -116,6 +124,6 @@ public class ActiveSubscriptionsSynchronizationJobTest {
     verify(providerService).findAll();
     verify(applicationService).findAll();
     verify(platformService, atLeast(2)).getActiveSubscriptions(anyString());
-    verify(activeSubscriptionsService).insertAll(anyListOf(ActiveSubscription.class));
+    verify(activeSubscriptionsService).insertAll(anyList());
   }
 }

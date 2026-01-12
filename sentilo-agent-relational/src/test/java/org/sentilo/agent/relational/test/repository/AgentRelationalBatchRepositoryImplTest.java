@@ -1,7 +1,7 @@
 /*
  * Sentilo
  *
- * Original version 1.4 Copyright (C) 2013 Institut Municipal d’Informàtica, Ajuntament de
+ * Original version 1.4 Copyright (C) 2013 Institut Municipal d'Informàtica, Ajuntament de
  * Barcelona. Modified by Opentrends adding support for multitenant deployments and SaaS.
  * Modifications on version 1.5 Copyright (C) 2015 Opentrends Solucions i Sistemes, S.L.
  *
@@ -28,8 +28,8 @@
  */
 package org.sentilo.agent.relational.test.repository;
 
-import static org.mockito.Matchers.any;
-import static org.mockito.Matchers.anyString;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.atLeast;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -38,30 +38,21 @@ import java.util.List;
 
 import org.junit.Assert;
 import org.junit.Before;
-import org.junit.BeforeClass;
 import org.junit.Test;
-import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
-import org.powermock.api.mockito.PowerMockito;
-import org.powermock.core.classloader.annotations.PrepareForTest;
-import org.powermock.modules.junit4.PowerMockRunner;
 import org.sentilo.agent.common.metrics.AgentMetricsCounter;
 import org.sentilo.agent.relational.repository.batch.BatchProcessMonitor;
 import org.sentilo.agent.relational.repository.impl.RelationalAgentRepositoryImpl;
 import org.sentilo.common.domain.EventMessage;
 import org.sentilo.common.enums.EventType;
 import org.sentilo.common.test.AbstractBaseTest;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.jdbc.core.BatchPreparedStatementSetter;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.util.ReflectionTestUtils;
 import org.springframework.transaction.PlatformTransactionManager;
 
-@RunWith(PowerMockRunner.class)
-@PrepareForTest({RelationalAgentRepositoryImpl.class, LoggerFactory.class, ReflectionTestUtils.class})
 public class AgentRelationalBatchRepositoryImplTest extends AbstractBaseTest {
 
   @Mock
@@ -81,16 +72,6 @@ public class AgentRelationalBatchRepositoryImplTest extends AbstractBaseTest {
 
   @InjectMocks
   private RelationalAgentRepositoryImpl repository;
-
-  private static Logger logger;
-
-  @BeforeClass
-  public static void setUpStatic() throws Exception {
-    PowerMockito.mockStatic(LoggerFactory.class);
-    logger = PowerMockito.mock(Logger.class);
-    when(LoggerFactory.getLogger(anyString())).thenReturn(logger);
-    when(LoggerFactory.getLogger(any(Class.class))).thenReturn(logger);
-  }
 
   @Before
   public void setUp() {

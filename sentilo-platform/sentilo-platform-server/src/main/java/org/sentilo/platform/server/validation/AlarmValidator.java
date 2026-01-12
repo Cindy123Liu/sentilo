@@ -37,7 +37,7 @@ public class AlarmValidator extends AbstractRequestMessageValidator<AlarmInputMe
 
   @Override
   public void validateRequestMessageOnPut(final AlarmInputMessage requestMessage) throws MessageValidationException {
-    Assert.notNull(requestMessage);
+    Assert.notNull(requestMessage, "Request message must not be null");
     if (!StringUtils.hasText(requestMessage.getMessage())) {
       throw new MessageValidationException("To publish an alarm is mandatory to fill in the message field");
     }

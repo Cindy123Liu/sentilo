@@ -29,7 +29,7 @@
 package org.sentilo.common.test.context.config;
 
 import static org.junit.Assert.assertTrue;
-import static org.mockito.Matchers.anyString;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.when;
 
 import java.util.Properties;
@@ -69,7 +69,7 @@ public class SchedulerContextConfigTest {
   @Before
   public void setUp() throws Exception {
     MockitoAnnotations.initMocks(this);
-    when(sentiloConfigProperties.get("sentilo.mongodb.database")).thenReturn("sentilo");
+    when(sentiloConfigProperties.getProperty("sentilo.mongodb.database")).thenReturn("sentilo");
     when(mongoClient.getDatabase(anyString())).thenReturn(db);
     when(db.getCollection(anyString())).thenReturn(dbCollection);
   }

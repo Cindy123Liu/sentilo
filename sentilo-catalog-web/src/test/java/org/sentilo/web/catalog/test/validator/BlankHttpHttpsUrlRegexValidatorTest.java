@@ -31,7 +31,7 @@ package org.sentilo.web.catalog.test.validator;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
-import javax.validation.Validation;
+import jakarta.validation.Validation;
 
 import org.hibernate.validator.constraints.URL;
 import org.junit.Before;

@@ -31,7 +31,7 @@ package org.sentilo.platform.server.http;
 import java.io.IOException;
 import java.util.concurrent.TimeUnit;
 
-import javax.annotation.PreDestroy;
+import jakarta.annotation.PreDestroy;
 
 import org.apache.http.ExceptionLogger;
 import org.apache.http.config.SocketConfig;

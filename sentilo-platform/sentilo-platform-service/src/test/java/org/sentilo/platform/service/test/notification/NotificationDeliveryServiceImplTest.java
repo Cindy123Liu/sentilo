@@ -28,9 +28,9 @@
  */
 package org.sentilo.platform.service.test.notification;
 
-import static org.mockito.Matchers.any;
-import static org.mockito.Matchers.anyString;
-import static org.mockito.Matchers.argThat;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.argThat;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -149,7 +149,7 @@ public class NotificationDeliveryServiceImplTest {
     verify(repository, times(0)).save(any(NotificationRetryEvent.class));
   }
 
-  class RequestContextMatcher extends ArgumentMatcher<RequestContext> {
+  class RequestContextMatcher implements ArgumentMatcher<RequestContext> {
 
     final String path;
     final String body;
@@ -160,8 +160,8 @@ public class NotificationDeliveryServiceImplTest {
     }
 
     @Override
-    public boolean matches(final Object argument) {
-      final RequestContext rc = (RequestContext) argument;
+    public boolean matches(final RequestContext rc) {
+      
       return path.equals(rc.getPath()) && body.equals(rc.getBody());
     }
 

@@ -48,7 +48,8 @@ public class SentiloExceptionsTest {
 
     final PlatformClientAccessException exception2 = new PlatformClientAccessException(message, cause);
     Assert.assertEquals(cause, exception2.getCause());
-    Assert.assertEquals(NestedExceptionUtils.buildMessage(message, cause), exception2.getMessage());
+    // Spring 6 NestedExceptionUtils.buildMessage no longer appends nested exception info
+    Assert.assertEquals(message, exception2.getMessage());
   }
 
   @Test

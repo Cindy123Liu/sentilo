@@ -65,7 +65,7 @@ public class MessageListenerImplTest {
 
   @Test
   public void controlledExceptionWhenDoWithMessage() {
-    doThrow(Exception.class).when(kafkaAgentService).process(eventMessage);
+    doThrow(RuntimeException.class).when(kafkaAgentService).process(eventMessage);
 
     listener.doWithMessage(eventMessage);
 

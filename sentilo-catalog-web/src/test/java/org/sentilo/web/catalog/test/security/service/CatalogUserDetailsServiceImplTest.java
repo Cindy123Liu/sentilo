@@ -1,7 +1,7 @@
 /*
  * Sentilo
  *
- * Original version 1.4 Copyright (C) 2013 Institut Municipal d’Informàtica, Ajuntament de
+ * Original version 1.4 Copyright (C) 2013 Institut Municipal d'Informàtica, Ajuntament de
  * Barcelona. Modified by Opentrends adding support for multitenant deployments and SaaS.
  * Modifications on version 1.5 Copyright (C) 2015 Opentrends Solucions i Sistemes, S.L.
  *
@@ -30,7 +30,6 @@ package org.sentilo.web.catalog.test.security.service;
 
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
-import static org.powermock.api.mockito.PowerMockito.mockStatic;
 
 import java.util.Arrays;
 import java.util.Collection;
@@ -40,12 +39,9 @@ import org.junit.After;
 import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
-import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
-import org.powermock.core.classloader.annotations.PrepareForTest;
-import org.powermock.modules.junit4.PowerMockRunner;
 import org.sentilo.common.utils.SentiloConstants;
 import org.sentilo.web.catalog.context.TenantContextHolder;
 import org.sentilo.web.catalog.context.TenantContextImpl;
@@ -53,7 +49,6 @@ import org.sentilo.web.catalog.domain.User;
 import org.sentilo.web.catalog.exception.UserLoginNotAllowedException;
 import org.sentilo.web.catalog.security.CatalogUserDetails;
 import org.sentilo.web.catalog.security.Role;
-import org.sentilo.web.catalog.security.SecurityUtils;
 import org.sentilo.web.catalog.security.service.impl.CatalogUserDetailsServiceImpl;
 import org.sentilo.web.catalog.service.UserService;
 import org.springframework.security.core.Authentication;
@@ -62,8 +57,6 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 
-@RunWith(PowerMockRunner.class)
-@PrepareForTest(SecurityUtils.class)
 public class CatalogUserDetailsServiceImplTest {
 
   static AtomicInteger usersCounter = new AtomicInteger(1);
@@ -90,8 +83,7 @@ public class CatalogUserDetailsServiceImplTest {
     TenantContextHolder.clearContext();
     SecurityContextHolder.clearContext();
 
-    MockitoAnnotations.initMocks(this);
-    mockStatic(SecurityUtils.class);
+    MockitoAnnotations.openMocks(this);
     when(user.isActive()).thenReturn(true);
   }
 

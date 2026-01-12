@@ -28,8 +28,8 @@
  */
 package org.sentilo.web.catalog.test.view;
 
-import static org.mockito.Matchers.any;
-import static org.mockito.Matchers.eq;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -38,9 +38,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import javax.servlet.ServletOutputStream;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.ServletOutputStream;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -88,7 +88,7 @@ public class ExcelBuilderTest {
     model.put(Constants.LIST_COLUMN_NAMES, columKeySuffixes);
     model.put(Constants.RESULT_LIST, resourceList);
 
-    when(messageSource.getMessage(any(String.class), any(Object[].class), eq(LocaleContextHolder.getLocale()))).thenReturn("mockMesage");
+    when(messageSource.getMessage(any(String.class), any(), any(java.util.Locale.class))).thenReturn("mockMesage");
     when(response.getOutputStream()).thenReturn(outputStream);
 
     builder.render(model, request, response);

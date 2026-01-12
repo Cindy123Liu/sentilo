@@ -28,8 +28,8 @@
  */
 package org.sentilo.web.catalog.test.utils;
 
-import static org.mockito.Matchers.any;
-import static org.mockito.Matchers.eq;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.verify;
 
 import org.junit.Before;
@@ -64,7 +64,7 @@ public class LastUpdateMessageBuilderTest {
 
     LastUpdateMessageBuilder.buildMessage(messageSource, lastUpdateTime);
 
-    verify(messageSource).getMessage(eq("component.lastupdated.time.days"), new Object[] {any(Long.class)}, eq(LocaleContextHolder.getLocale()));
+    verify(messageSource).getMessage(eq("component.lastupdated.time.days"), any(Object[].class), eq(LocaleContextHolder.getLocale()));
   }
 
   @Test
@@ -74,7 +74,7 @@ public class LastUpdateMessageBuilderTest {
 
     LastUpdateMessageBuilder.buildMessage(messageSource, lastUpdateTime);
 
-    verify(messageSource).getMessage(eq("component.lastupdated.time.hours"), new Object[] {any(Long.class)}, eq(LocaleContextHolder.getLocale()));
+    verify(messageSource).getMessage(eq("component.lastupdated.time.hours"), any(Object[].class), eq(LocaleContextHolder.getLocale()));
   }
 
   @Test
@@ -83,7 +83,7 @@ public class LastUpdateMessageBuilderTest {
     final long lastUpdateTime = currentTime - 31 * 60 * 1000;
     LastUpdateMessageBuilder.buildMessage(messageSource, lastUpdateTime);
 
-    verify(messageSource).getMessage(eq("component.lastupdated.time.minutes"), new Object[] {any(Long.class)}, eq(LocaleContextHolder.getLocale()));
+    verify(messageSource).getMessage(eq("component.lastupdated.time.minutes"), any(Object[].class), eq(LocaleContextHolder.getLocale()));
   }
 
   @Test
@@ -93,6 +93,6 @@ public class LastUpdateMessageBuilderTest {
 
     LastUpdateMessageBuilder.buildMessage(messageSource, lastUpdateTime);
 
-    verify(messageSource).getMessage(eq("component.lastupdated.time.seconds"), new Object[] {any(Long.class)}, eq(LocaleContextHolder.getLocale()));
+    verify(messageSource).getMessage(eq("component.lastupdated.time.seconds"), any(Object[].class), eq(LocaleContextHolder.getLocale()));
   }
 }

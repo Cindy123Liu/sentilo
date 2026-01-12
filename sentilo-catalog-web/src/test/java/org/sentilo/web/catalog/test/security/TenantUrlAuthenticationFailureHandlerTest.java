@@ -1,7 +1,7 @@
 /*
  * Sentilo
  *
- * Original version 1.4 Copyright (C) 2013 Institut Municipal d’Informàtica, Ajuntament de
+ * Original version 1.4 Copyright (C) 2013 Institut Municipal d'Informàtica, Ajuntament de
  * Barcelona. Modified by Opentrends adding support for multitenant deployments and SaaS.
  * Modifications on version 1.5 Copyright (C) 2015 Opentrends Solucions i Sistemes, S.L.
  *
@@ -31,26 +31,22 @@ package org.sentilo.web.catalog.test.security;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-import javax.servlet.http.HttpSession;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 
 import org.junit.Before;
 import org.junit.Test;
-import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+import org.mockito.MockedStatic;
+import org.mockito.Mockito;
 import org.mockito.MockitoAnnotations;
-import org.powermock.api.mockito.PowerMockito;
-import org.powermock.core.classloader.annotations.PrepareForTest;
-import org.powermock.modules.junit4.PowerMockRunner;
 import org.sentilo.web.catalog.context.TenantContextHolder;
 import org.sentilo.web.catalog.security.TenantUrlAuthenticationFailureHandler;
 import org.sentilo.web.catalog.utils.TenantUtils;
 import org.springframework.security.core.AuthenticationException;
 
-@RunWith(PowerMockRunner.class)
-@PrepareForTest({TenantContextHolder.class, TenantUtils.class})
 public class TenantUrlAuthenticationFailureHandlerTest {
 
   @Mock
@@ -70,7 +66,7 @@ public class TenantUrlAuthenticationFailureHandlerTest {
 
   @Before
   public void setUp() {
-    MockitoAnnotations.initMocks(this);
+    MockitoAnnotations.openMocks(this);
     when(request.getSession()).thenReturn(session);
     when(request.getContextPath()).thenReturn("sentilo-catalog-web");
     when(exception.getMessage()).thenReturn("mockExceptionErrorMessage");
@@ -89,16 +85,18 @@ public class TenantUrlAuthenticationFailureHandlerTest {
   @Test
   public void multitenantOnAuthenticationFailure() throws Exception {
     final String redirectUrl = "sentilo-catalog-web/mockTenant/auth/login?error=true";
-    PowerMockito.mockStatic(TenantContextHolder.class);
-    PowerMockito.mockStatic(TenantUtils.class);
 
-    when(response.encodeRedirectURL(redirectUrl)).thenReturn(redirectUrl);
-    when(TenantContextHolder.hasContext()).thenReturn(true);
-    when(TenantUtils.getCurrentTenant()).thenReturn("mockTenant");
+    try (MockedStatic<TenantContextHolder> mockedTenantContextHolder = Mockito.mockStatic(TenantContextHolder.class);
+         MockedStatic<TenantUtils> mockedTenantUtils = Mockito.mockStatic(TenantUtils.class)) {
 
-    handler.onAuthenticationFailure(request, response, exception);
+      when(response.encodeRedirectURL(redirectUrl)).thenReturn(redirectUrl);
+      mockedTenantContextHolder.when(TenantContextHolder::hasContext).thenReturn(true);
+      mockedTenantUtils.when(TenantUtils::getCurrentTenant).thenReturn("mockTenant");
 
-    verify(response).sendRedirect(redirectUrl);
+      handler.onAuthenticationFailure(request, response, exception);
+
+      verify(response).sendRedirect(redirectUrl);
+    }
   }
 
 }

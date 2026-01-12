@@ -30,7 +30,7 @@ package org.sentilo.web.catalog.controller;
 
 import java.util.Properties;
 
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 
 import org.sentilo.web.catalog.context.TenantContextHolder;
 import org.sentilo.web.catalog.utils.Constants;

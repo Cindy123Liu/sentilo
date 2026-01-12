@@ -29,6 +29,7 @@
 package org.sentilo.agent.kafka.repository;
 
 import java.util.concurrent.Callable;
+import java.util.concurrent.CompletableFuture;
 
 import org.sentilo.agent.kafka.utils.TopicName;
 import org.sentilo.common.converter.DefaultStringMessageConverter;
@@ -38,7 +39,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.kafka.support.SendResult;
-import org.springframework.util.concurrent.ListenableFuture;
 
 public class ProcessWorker implements Callable<ProcessResult> {
 
@@ -86,7 +86,7 @@ public class ProcessWorker implements Callable<ProcessResult> {
       final String topicName = TopicName.createTopicName(eventToProcess);
       LOGGER.debug("Producing events to Kafka: {}, {}", topicName, buildBody(eventToProcess));
 
-      final ListenableFuture<SendResult<String, String>> future = kafkaTemplate.send(topicName, buildBody(eventToProcess));
+      final CompletableFuture<SendResult<String, String>> future = kafkaTemplate.send(topicName, buildBody(eventToProcess));
       future.get();
 
     } catch (final Exception e) {

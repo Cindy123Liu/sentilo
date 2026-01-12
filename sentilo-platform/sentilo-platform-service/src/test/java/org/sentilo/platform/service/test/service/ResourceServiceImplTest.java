@@ -28,8 +28,8 @@
  */
 package org.sentilo.platform.service.test.service;
 
-import static org.mockito.Matchers.anyMapOf;
-import static org.mockito.Matchers.anyString;
+import static org.mockito.ArgumentMatchers.anyMap;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -166,7 +166,7 @@ public class ResourceServiceImplTest {
     verify(lockProvider, times(0)).getLock("register_new_sensor");
     verify(sequenceUtils, times(0)).getPid(PROVIDER_ID);
     verify(sequenceUtils, times(0)).getNewSidIfAbsent(PROVIDER_ID, SENSOR_ID);
-    verify(sRedisTemplate, times(0)).hmSet(anyString(), anyMapOf(String.class, String.class));
+    verify(sRedisTemplate, times(0)).hmSet(anyString(), anyMap());
     verify(sRedisTemplate, times(0)).sAdd(service.getKeysBuilder().getProviderSensorsKey(PID), SID.toString());
     verify(sRedisTemplate, times(0)).sAdd(service.getKeysBuilder().getReverseSensorKey(PROVIDER_ID, SENSOR_ID), SID.toString());
   }
@@ -187,7 +187,7 @@ public class ResourceServiceImplTest {
     verify(sequenceUtils).getLocalSid(PROVIDER_ID, SENSOR_ID);
     verify(sequenceUtils).getNewSidIfAbsent(PROVIDER_ID, SENSOR_ID);
     verify(sequenceUtils, times(0)).getPid(PROVIDER_ID);
-    verify(sRedisTemplate, times(0)).hmSet(anyString(), anyMapOf(String.class, String.class));
+    verify(sRedisTemplate, times(0)).hmSet(anyString(), anyMap());
     verify(sRedisTemplate, times(0)).sAdd(service.getKeysBuilder().getProviderSensorsKey(PID), SID.toString());
     verify(sRedisTemplate, times(0)).sAdd(service.getKeysBuilder().getReverseSensorKey(PROVIDER_ID, SENSOR_ID), SID.toString());
     verify(lock).unlock();

@@ -38,7 +38,7 @@ public class AdminValidator extends AbstractRequestMessageValidator<AdminInputMe
 
   @Override
   public void validateRequestMessageOnGet(final AdminInputMessage requestMessage) throws MessageValidationException {
-    Assert.notNull(requestMessage);
+    Assert.notNull(requestMessage, "Request message must not be null");
     if (AdminType.subscriptions.equals(requestMessage.getType()) && !StringUtils.hasText(requestMessage.getEntity())) {
       throw new MessageValidationException("To get subscriptions from an entity is mandatory to inform the entity");
     }

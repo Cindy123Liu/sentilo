@@ -35,7 +35,6 @@ import org.sentilo.common.exception.MessageNotReadableException;
 import org.sentilo.common.exception.MessageNotWritableException;
 import org.sentilo.common.exception.PlatformAccessException;
 import org.sentilo.common.exception.RESTClientException;
-import org.springframework.core.NestedExceptionUtils;
 
 public class SentiloExceptionsTest {
 
@@ -46,63 +45,68 @@ public class SentiloExceptionsTest {
   @Test
   public void messageConversionException() {
     final Exception ex = new MessageConversionException(message);
-    Assert.assertEquals(getMessage(message, null), ex.getMessage());
+    Assert.assertEquals(message, ex.getMessage());
 
     final Exception ex1 = new MessageConversionException(message, cause);
-    Assert.assertEquals(getMessage(message, cause), ex1.getMessage());
+    // In Spring 6, getMessage() returns only the message, not the nested cause message
+    Assert.assertEquals(message, ex1.getMessage());
+    Assert.assertEquals(cause, ex1.getCause());
   }
 
   @Test
   public void messageNotReadableException() {
     final Exception ex = new MessageNotReadableException(message);
-    Assert.assertEquals(getMessage(message, null), ex.getMessage());
+    Assert.assertEquals(message, ex.getMessage());
 
     final Exception ex1 = new MessageNotReadableException(message, cause);
-    Assert.assertEquals(getMessage(message, cause), ex1.getMessage());
+    Assert.assertEquals(message, ex1.getMessage());
+    Assert.assertEquals(cause, ex1.getCause());
 
     final Exception ex2 = new MessageNotReadableException(cause);
-    Assert.assertEquals(getMessage(cause.getMessage(), cause), ex2.getMessage());
+    Assert.assertEquals(causeMsg, ex2.getMessage());
+    Assert.assertEquals(cause, ex2.getCause());
   }
 
   @Test
   public void messageNotWritableException() {
     final Exception ex = new MessageNotWritableException(message);
-    Assert.assertEquals(getMessage(message, null), ex.getMessage());
+    Assert.assertEquals(message, ex.getMessage());
 
     final Exception ex1 = new MessageNotWritableException(message, cause);
-    Assert.assertEquals(getMessage(message, cause), ex1.getMessage());
+    Assert.assertEquals(message, ex1.getMessage());
+    Assert.assertEquals(cause, ex1.getCause());
 
     final Exception ex2 = new MessageNotWritableException(cause);
-    Assert.assertEquals(getMessage(cause.getMessage(), cause), ex2.getMessage());
+    Assert.assertEquals(causeMsg, ex2.getMessage());
+    Assert.assertEquals(cause, ex2.getCause());
   }
 
   @Test
   public void platformAccessException() {
     final Exception ex = new PlatformAccessException(message);
-    Assert.assertEquals(getMessage(message, null), ex.getMessage());
+    Assert.assertEquals(message, ex.getMessage());
 
     final Exception ex1 = new PlatformAccessException(message, cause);
-    Assert.assertEquals(getMessage(message, cause), ex1.getMessage());
+    Assert.assertEquals(message, ex1.getMessage());
+    Assert.assertEquals(cause, ex1.getCause());
   }
 
   @Test
   public void restClientException() {
     final int status = 1;
     final Exception ex = new RESTClientException(status, message);
-    Assert.assertEquals(getMessage(message, null), ex.getMessage());
+    Assert.assertEquals(message, ex.getMessage());
     Assert.assertTrue(status == ((RESTClientException) ex).getStatus());
 
     final Exception ex1 = new RESTClientException(message, cause);
-    Assert.assertEquals(getMessage(message, cause), ex1.getMessage());
+    Assert.assertEquals(message, ex1.getMessage());
+    Assert.assertEquals(cause, ex1.getCause());
     Assert.assertTrue(0 == ((RESTClientException) ex1).getStatus());
 
     final Exception ex2 = new RESTClientException(cause);
-    Assert.assertEquals(getMessage(cause.getMessage(), cause), ex2.getMessage());
+    Assert.assertEquals(causeMsg, ex2.getMessage());
+    Assert.assertEquals(cause, ex2.getCause());
     Assert.assertTrue(0 == ((RESTClientException) ex2).getStatus());
-  }
-
-  private String getMessage(final String exceptionMessage, final Throwable exceptionCause) {
-    return NestedExceptionUtils.buildMessage(exceptionMessage, exceptionCause);
   }
 
 }

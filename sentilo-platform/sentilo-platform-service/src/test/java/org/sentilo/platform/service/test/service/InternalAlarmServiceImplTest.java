@@ -28,8 +28,8 @@
  */
 package org.sentilo.platform.service.test.service;
 
-import static org.mockito.Matchers.argThat;
-import static org.mockito.Matchers.eq;
+import static org.mockito.ArgumentMatchers.argThat;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -125,7 +125,7 @@ public class InternalAlarmServiceImplTest {
     verify(redisTemplate).convertAndSend(eq("/alarm/mockProvider"), argThat(new AlertIdMatcher(SentiloConstants.OVER_QUOTA_OUTBOUND_ALERT)));
   }
 
-  class AlertIdMatcher extends ArgumentMatcher<String> {
+  class AlertIdMatcher implements ArgumentMatcher<String> {
 
     private final String alertId;
 
@@ -134,9 +134,8 @@ public class InternalAlarmServiceImplTest {
     }
 
     @Override
-    public boolean matches(final Object argument) {
-      final String msg = (String) argument;
-      return StringUtils.hasText(msg) && msg.contains(alertId);
+    public boolean matches(final String message) {
+      return StringUtils.hasText(message) && message.contains(alertId);
     }
 
   }
